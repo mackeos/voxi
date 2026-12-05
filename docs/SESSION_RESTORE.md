@@ -7,9 +7,10 @@ last one left off. Kept secret-free and committed. Last updated: 2026-12-05.
 
 - Product name: **voxi** (renamed from working title `TeamGap3` on 2026-12-05)
 - Android package id: `com.mackeos.voxi`
-- Repository: `https://github.com/mackeos/TeamGap3` (name unchanged; public;
-  default branch: **master** — append-only pushes, no force-push, no deletions
-  without owner approval)
+- Repository: `https://github.com/mackeos/voxi` — the owner renamed it from
+  `mackeos/TeamGap3` on 2026-12-05 during approval; the old URL redirects;
+  public; default branch: **master** — append-only pushes, no force-push, no
+  deletions without owner approval
 - Git identity (repo-local config): `Mackeos`
   `<29227187+mackeos@users.noreply.github.com>` — GH007 requires the noreply
   address in author/committer/tagger fields; verify before every commit/tag.
@@ -27,7 +28,8 @@ file transfer post-v0.1.0; TeaSpeak video & screen sharing added post-v0.1.0
 ## Milestone state
 
 - [x] M0: repository bootstrap — LICENSE, README, docs set, issue/PR
-      templates, CI check workflow (this commit)
+      templates, CI check workflow — **pushed to master on 2026-12-05**
+      (commit ac7a26c, followed by the D13 rename-docs commit)
 - [ ] M0: repository description/topics — pending admin-scope access
 - [ ] M0: branch protection on master — pending admin-scope access
 - [ ] M0: Flutter app shell + navigation — not started; **note: no

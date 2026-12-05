@@ -3,8 +3,9 @@
 **voxi** is an independent, open-source Android voice client for existing
 TeamSpeak 3 and TeaSpeak servers. It is unofficial and unaffiliated: no
 TeamSpeak Systems code, branding or SDK, no mandatory backend, no telemetry.
-The repository keeps its original working title (`TeamGap3`) for history; the
-product name is **voxi** (Android package id `com.mackeos.voxi`).
+The product was previously developed under the working title `TeamGap3`; the
+owner renamed the repository to `mackeos/voxi` on 2026-12-05. Product name:
+**voxi** (Android package id `com.mackeos.voxi`).
 
 The central product principle: **reinvent the client experience, not the
 server model.** The server's channel tree — hierarchy, ordering, spacers,

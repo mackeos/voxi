@@ -17,4 +17,5 @@ entry with date and rationale — never edit an approved row in place.
 | D09 | File transfer (avatars, icons) timing | Deferred to post-v0.1.0 |
 | D10 | Versioning | `vX.Y.Z+build`; tags annotated, only after owner confirmation |
 | D11 | Post-v0.1.0 scope addition | TeaSpeak **video & screen sharing** (receive-first), gated by capability flags |
-| D12 | Repository naming | Repository keeps `mackeos/TeamGap3`; the product is voxi |
+| D12 | Repository naming | *Superseded by D13* |
+| D13 | Repository rename (supersedes D12) | Owner renamed the repository to **`mackeos/voxi`** on 2026-12-05; the old `TeamGap3` URL redirects automatically |
