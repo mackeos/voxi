@@ -81,8 +81,15 @@ access only. CI runs a committed-secret scan as a guardrail.
 ## Next actions (in order)
 
 1. Set repo description/topics + branch protection once admin access exists.
-2. M0 finish: dependency & license audit; owner design review of the mock
+2. **Material migration**: Flutter stable 3.50.x deprecated
+   `package:flutter/material.dart` in favor of
+   `package:material_ui/material_ui.dart` (deprecated after v3.47). Suppressed
+   via `deprecated_member_use: ignore` in `analysis_options.yaml` for M0;
+   evaluate the real migration with the package's docs in M0 finish / early
+   M1 (one mechanical import swap across lib/ + test/ if the API is a
+   re-export).
+3. M0 finish: dependency & license audit; owner design review of the mock
    workspace (APK artifact `voxi-debug-apk` from CI, or `flutter build apk`).
-3. M1 prep: confirm pentu.eu reachability/type from an unrestricted network;
+4. M1 prep: confirm pentu.eu reachability/type from an unrestricted network;
    obtain a TeaSpeak endpoint; full review of the community protocol paper
    (ReSpeak/tsdeclarations), then start the pure-Dart transport.
