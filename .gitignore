@@ -1,0 +1,30 @@
+# Flutter / Dart
+.dart_tool/
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Android
+.gradle/
+local.properties
+key.properties
+**/*.keystore
+**/*.jks
+*.apk
+*.aab
+
+# iOS (not targeted, keep out anyway)
+ios/Pods/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS / misc
+.DS_Store
+*.log

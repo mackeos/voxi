@@ -1,0 +1,37 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  bootstrap-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Project files present
+        run: |
+          test -f LICENSE
+          test -f README.md
+          grep -qi "MIT" LICENSE
+          grep -q "voxi" README.md
+          test -f docs/DECISIONS.md
+          test -f docs/SESSION_RESTORE.md
+
+      - name: No committed secrets
+        run: |
+          if grep -rInE '(github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,})' . --exclude-dir=.git; then
+            echo "ERROR: potential credential committed" >&2
+            exit 1
+          fi
+          echo "no secrets found"
+
+      - name: Email privacy (GH007)
+        run: |
+          # The noreply address is expected; any other real-looking address in docs is not.
+          if grep -rInE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' docs/ --include='*.md' | grep -v 'noreply'; then
+            echo "ERROR: raw email address found in docs" >&2
+            exit 1
+          fi
+          echo "email privacy ok"
