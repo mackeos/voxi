@@ -1,0 +1,19 @@
+{
+  "serverName": "Fixture Community Server (M0 design fixture, fictional)",
+  "channels": [
+    {"id": "c1", "name": "Welcome", "type": "permanent", "description": "Read the rules before joining voice.", "users": [{"name": "siggi", "away": true}]},
+    {"id": "s1", "name": "[cSpacer0]a centered text", "type": "permanent"},
+    {"id": "s2", "name": "[*spacer0]___", "type": "permanent"},
+    {"id": "c2", "name": "General Chat", "type": "permanent", "userLimit": 32, "users": [{"name": "alice", "talking": true}, {"name": "bob"}, {"name": "carol", "inputMuted": true}], "children": [
+      {"id": "c2a", "name": "Off Topic", "type": "temporary", "users": [{"name": "dave", "outputMuted": true}]},
+      {"id": "c2b", "name": "Deep Nesting", "type": "semi_permanent", "hasPassword": true, "userLimit": 5, "users": [{"name": "erin"}, {"name": "faye", "talking": true}, {"name": "gus"}], "children": [
+        {"id": "c2b1", "name": "Even Deeper", "type": "temporary", "children": [
+          {"id": "c2b1a", "name": "Leaf Channel", "type": "temporary", "users": [{"name": "hana"}]}
+        ]}
+      ]}
+    ]},
+    {"id": "s3", "name": "[rSpacer1]a right aligned text", "type": "permanent"},
+    {"id": "c3", "name": "Games", "type": "semi_permanent"},
+    {"id": "c4", "name": " AFK", "type": "temporary"}
+  ]
+}

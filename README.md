@@ -13,11 +13,17 @@ users, groups and permissions — is authoritative and rendered faithfully.
 
 ## Status
 
-Pre-alpha — milestone **M0 (foundations)** in progress. There is no
-application code in the repository yet; the engineering plan and the approved
-decision baseline live in [`docs/`](docs/). Every feature will be reported
-with an explicit status — *implemented and tested*, *partially implemented*,
-*mocked* — nothing in between.
+Pre-alpha — milestone **M0 (foundations)** in progress. The app skeleton is in
+the repository: Flutter app shell with the four approved areas, the dark-first
+design token system, the fixture-driven channel-tree and spacer rendering
+engine, and persistence schema v1 (Drift). Tests cover the spacer rules, the
+tree parser, the tree renderer and the schema; CI runs `flutter analyze` +
+`flutter test` and builds a debug APK artifact (`voxi-debug-apk`). There is
+**no server connection yet** — the protocol core lands in M1 and voice in M3.
+Every feature is reported with an explicit status — *implemented and tested*,
+*partially implemented*, *mocked*, *placeholder* — nothing in between. The
+workspace screen you will see is clearly labeled **mocked**; the other three
+areas are labeled **placeholder**.
 
 ## Documents
 

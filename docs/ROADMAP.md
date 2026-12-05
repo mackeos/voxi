@@ -3,6 +3,16 @@
 Approved 2026-12-05 (decision record D01, D10, D11). No calendar dates —
 iteration sizes are set with the owner as real velocity becomes known.
 
+## M0 progress
+
+- [x] Repository bootstrap (license, docs set, templates, CI)
+- [x] Flutter app shell and navigation (four approved areas, dark-first)
+- [x] Design tokens and first core components (honesty status labels)
+- [x] Channel-tree + spacer rendering engine driven by JSON fixtures
+- [x] Drift schema v1 (profiles, bookmarks, display prefs, identity metadata)
+- [ ] Dependency & license audit
+- [ ] Installable APK review + design review with owner
+
 ## Milestones
 
 | Milestone | Scope | Deliverable & validation |

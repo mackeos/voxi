@@ -1,0 +1,18 @@
+{
+  "serverName": "Spacer Styles Fixture (M0, fictional names)",
+  "channels": [
+    {"id": "a", "name": "[lSpacer0]top area", "type": "permanent"},
+    {"id": "b", "name": "[*spacer0]___", "type": "permanent"},
+    {"id": "c", "name": "[*spacer1]---", "type": "permanent"},
+    {"id": "d", "name": "[*spacer2]...", "type": "permanent"},
+    {"id": "e", "name": "[*spacer3]-.-", "type": "permanent"},
+    {"id": "f", "name": "[*spacer4]-..", "type": "permanent"},
+    {"id": "g", "name": "[*spacer5]#==", "type": "permanent"},
+    {"id": "h", "name": "[cSpacer0]a centered text", "type": "permanent"},
+    {"id": "i", "name": "[rSpacer1]a right aligned text", "type": "permanent"},
+    {"id": "j", "name": "[rSpacer2].", "type": "permanent"},
+    {"id": "k", "name": "General Voice", "type": "permanent"},
+    {"id": "l", "name": "[xSpacer0]unknown style must stay verbatim", "type": "permanent"},
+    {"id": "m", "name": "[lSpacer]no numeric suffix stays verbatim", "type": "permanent"}
+  ]
+}

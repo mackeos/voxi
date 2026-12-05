@@ -32,15 +32,33 @@ file transfer post-v0.1.0; TeaSpeak video & screen sharing added post-v0.1.0
       (commit ac7a26c, followed by the D13 rename-docs commit)
 - [ ] M0: repository description/topics — pending admin-scope access
 - [ ] M0: branch protection on master — pending admin-scope access
-- [ ] M0: Flutter app shell + navigation — not started; **note: no
-      Flutter/Dart/Android SDK in the development sandbox**, builds must go
-      through GitHub Actions (or the owner installs tooling locally)
-- [ ] M0: design tokens + core components — not started
-- [ ] M0: channel-tree + spacer rendering engine with JSON fixtures — not
-      started
-- [ ] M0: Drift schema v1 — not started
+- [x] M0: Flutter app shell + navigation — DONE: `lib/app/voxi_app.dart`
+      (IndexedStack shell, 4 areas per approved IA, dark-first via ThemeMode).
+      **Note: no Flutter/Dart/Android SDK in the development sandbox** —
+      builds and tests run in GitHub Actions; Android scaffolding is
+      generated in CI via `flutter create --platforms android --org
+      com.mackeos --project-name voxi .` (applicationId com.mackeos.voxi),
+      not committed.
+- [x] M0: design tokens + core components — DONE: `lib/design/tokens.dart`
+      (color seed, spacing/radii/type/tree scales, dark+light themes),
+      `lib/design/status.dart` (HonestStatus enum + StatusChip encoding the
+      brief's honesty taxonomy).
+- [x] M0: channel-tree + spacer rendering engine with JSON fixtures — DONE:
+      `lib/domain/spacers.dart` (conservative recognition, conventions
+      verified from TserverHQ source, incl. the 5 filler tokens and the
+      `.` blank trick), `lib/domain/server_tree.dart` (model + fixture
+      parser), `lib/presentation/workspace/channel_tree_view.dart`
+      (verbatim rendering: no re-sort/re-label, client-side collapse,
+      password lock, counts vs limits, user states, non-interactive
+      spacers), fixtures in `assets/fixtures/` (deep tree + spacer styles
+      incl. unknown-tag verbatim cases).
+- [x] M0: Drift schema v1 — DONE: `lib/persistence/schema.dart` (ServerProfiles,
+      Bookmarks, DisplayPreferences, IdentityMetadata; keys stay out of SQL).
+      Codegen (`build_runner`) runs in CI before analyze/test.
 - [ ] M0: dependency & license audit — not started (opus_flutter/opus_dart
       recency flagged; pointycastle covers AES-EAX/ECDSA/SHA-1/ECDH, no XTEA)
+- [ ] M0: installable APK review + design review with owner — debug APK is
+      built as CI artifact `voxi-debug-apk` on every push
 
 ## Compatibility / endpoints
 
@@ -63,7 +81,8 @@ access only. CI runs a committed-secret scan as a guardrail.
 ## Next actions (in order)
 
 1. Set repo description/topics + branch protection once admin access exists.
-2. Continue M0: Flutter app shell, design tokens, fixture-driven tree/spacer
-   engine, Drift schema v1, dependency audit.
+2. M0 finish: dependency & license audit; owner design review of the mock
+   workspace (APK artifact `voxi-debug-apk` from CI, or `flutter build apk`).
 3. M1 prep: confirm pentu.eu reachability/type from an unrestricted network;
-   obtain a TeaSpeak endpoint.
+   obtain a TeaSpeak endpoint; full review of the community protocol paper
+   (ReSpeak/tsdeclarations), then start the pure-Dart transport.
