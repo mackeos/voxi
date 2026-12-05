@@ -11,8 +11,17 @@ import 'channel_tree_view.dart';
 /// M0 deliverable: a clearly labeled mock workspace driven by JSON fixtures.
 /// Nothing here connects to a server — the protocol core lands in M1 — and
 /// the screen carries its honest status label at all times.
-class MockWorkspaceScreen extends StatelessWidget {
+class MockWorkspaceScreen extends StatefulWidget {
   const MockWorkspaceScreen({super.key});
+
+  @override
+  State<MockWorkspaceScreen> createState() => _MockWorkspaceScreenState();
+}
+
+class _MockWorkspaceScreenState extends State<MockWorkspaceScreen> {
+  // The future is created once in state: creating it inside build() would
+  // re-fire the FutureBuilder on every rebuild and loop forever.
+  late final Future<ServerTree> _treeFuture = _loadTree();
 
   Future<ServerTree> _loadTree() async {
     final String raw =
@@ -62,7 +71,7 @@ class MockWorkspaceScreen extends StatelessWidget {
           const Divider(height: 1),
           Expanded(
             child: FutureBuilder<ServerTree>(
-              future: _loadTree(),
+              future: _treeFuture,
               builder: (BuildContext context, AsyncSnapshot<ServerTree> snap) {
                 if (snap.hasError) {
                   return Center(child: Text('Fixture failed to load: ${snap.error}'));
