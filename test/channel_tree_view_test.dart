@@ -1,7 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:voxi/domain/server_tree.dart';
 import 'package:voxi/presentation/workspace/channel_tree_view.dart';
@@ -9,14 +9,16 @@ import 'package:voxi/presentation/workspace/channel_tree_view.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<ServerTree> loadFixture(String path) async {
-    final String raw = await rootBundle.loadString(path);
-    return ServerTreeParser.parse(jsonDecode(raw) as Map<String, dynamic>);
-  }
+  // Synchronous file read: assets are plain files on the test host, and
+  // keeping fixture loading out of the FakeAsync test zone avoids any
+  // dependency on messenger timing.
+  ServerTree loadFixture(String path) => ServerTreeParser.parse(
+        jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>,
+      );
 
   testWidgets('renders the fixture tree verbatim: order, spacers, password, counts',
       (WidgetTester tester) async {
-    final ServerTree tree = await loadFixture('assets/fixtures/tree_deep.json');
+    final ServerTree tree = loadFixture('assets/fixtures/tree_deep.json');
     await tester.pumpWidget(
       MaterialApp(home: Scaffold(body: ChannelTreeView(tree: tree))),
     );
@@ -38,15 +40,15 @@ void main() {
     // Aligned spacer labels render; decorative ones do not become channels.
     expect(find.text('a centered text'), findsOneWidget);
     expect(find.text('a right aligned text'), findsOneWidget);
-    // Permanent channels get the home icon (Welcome, General Chat); Games is
-    // semi-permanent and uses the meeting-room icon.
+    // Permanent channels get the home icon (Welcome, General Chat); Games
+    // and Deep Nesting are semi-permanent and use the meeting-room icon.
     expect(find.byIcon(Icons.home_outlined), findsNWidgets(2));
-    expect(find.byIcon(Icons.meeting_room_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.meeting_room_outlined), findsNWidgets(2));
   });
 
   testWidgets('spacer rows are non-interactive: no tap target, no chevron',
       (WidgetTester tester) async {
-    final ServerTree tree = await loadFixture('assets/fixtures/tree_deep.json');
+    final ServerTree tree = loadFixture('assets/fixtures/tree_deep.json');
     await tester.pumpWidget(
       MaterialApp(home: Scaffold(body: ChannelTreeView(tree: tree))),
     );
@@ -67,7 +69,7 @@ void main() {
 
   testWidgets('collapse hides only the tapped branch; model stays complete',
       (WidgetTester tester) async {
-    final ServerTree tree = await loadFixture('assets/fixtures/tree_deep.json');
+    final ServerTree tree = loadFixture('assets/fixtures/tree_deep.json');
     await tester.pumpWidget(
       MaterialApp(home: Scaffold(body: ChannelTreeView(tree: tree))),
     );
@@ -88,7 +90,7 @@ void main() {
   testWidgets('both fixtures parse and render without unknown-classification leaks',
       (WidgetTester tester) async {
     final ServerTree spacers =
-        await loadFixture('assets/fixtures/tree_spacers.json');
+        loadFixture('assets/fixtures/tree_spacers.json');
     await tester.pumpWidget(
       MaterialApp(home: Scaffold(body: ChannelTreeView(tree: spacers))),
     );
