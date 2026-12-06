@@ -105,7 +105,12 @@ class LoopbackTransport implements Transport {
   Stream<Uint8List> get datagrams => _incoming.stream;
 
   @override
-  void send(Uint8List datagram) => _peer?._incoming.add(datagram);
+  void send(Uint8List datagram) {
+    // The other end may already be closed; a datagram to it is lost, as it
+    // would be on a socket whose peer went away.
+    final peer = _peer;
+    if (peer != null && !peer._incoming.isClosed) peer._incoming.add(datagram);
+  }
 
   @override
   Future<void> close() async {

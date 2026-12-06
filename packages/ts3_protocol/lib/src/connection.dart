@@ -184,6 +184,7 @@ class TsConnection {
     this.onStateChange,
     this.onViewChange,
     this.onLog,
+    this.onRow,
   })  : _scheduler = scheduler ?? RealScheduler(),
         _random = random ?? Random.secure();
 
@@ -211,6 +212,12 @@ class TsConnection {
 
   /// Called with diagnostic lines. They never contain key material.
   final void Function(String line)? onLog;
+
+  /// Called with every row the server sends, before the connection acts on
+  /// it: for a connection log that shows what a server actually does. Unlike
+  /// [onLog] it carries what the server sent about other users, such as
+  /// nicknames, so it is off unless a user asks for it.
+  final void Function(TsCommand command)? onRow;
 
   final Scheduler _scheduler;
   final Random _random;
@@ -477,6 +484,10 @@ class TsConnection {
 
   /// The older path: the server answers `clientinitiv` with its own alpha
   /// and beta and its public key, and the secret is a P-256 Diffie-Hellman.
+  ///
+  /// The answer is called `initivexpand` in the protocol description and
+  /// `clientinitiv` by some implementations; both are taken. Its alpha is the
+  /// client's own, which the server echoes.
   void _onInitIv(Map<String, String> params) {
     if (_state != ConnectionState.keyExchange) return;
     _initOutgoing = null;
@@ -777,6 +788,32 @@ class TsConnection {
           // Not the acknowledgement of a placeholder-keyed command.
         }
       }
+      // A server that receives the answer to its challenge twice answers the
+      // key exchange twice, and the second answer is under the placeholder
+      // again, which cannot be opened once the keys exist. Until the welcome
+      // sequence ends such a packet is taken as empty, so that the packet
+      // numbers keep step; its text, which anyone could write with that
+      // public key, is not read.
+      if ((type == PacketTypes.command || type == PacketTypes.commandLow) &&
+          !unencrypted &&
+          (_state == ConnectionState.joining ||
+              _state == ConnectionState.syncing)) {
+        try {
+          _crypto.decrypt(
+            packetType: type,
+            packetId: id,
+            generation: generation,
+            header: header,
+            ciphertext: payload,
+            tag: tag,
+            dummy: true,
+            unencrypted: false,
+          );
+          return (data: Uint8List(0), dummy: true);
+        } on Object {
+          // Not under the placeholder either.
+        }
+      }
       return null;
     }
   }
@@ -945,6 +982,7 @@ class TsConnection {
 
   static const Set<String> _beforeKeysCommands = {
     'clientinitiv',
+    'initivexpand',
     'initivexpand2',
     'error',
   };
@@ -963,6 +1001,8 @@ class TsConnection {
   }
 
   void _handleRow(TsCommand command) {
+    onRow?.call(command);
+
     // Before the keys exist a packet needs only the public placeholder, so
     // anyone on the path could have sent it: nothing but the handshake's own
     // steps, and an error that may end the attempt, is taken then.
@@ -977,6 +1017,7 @@ class TsConnection {
           _bufferedRows.add(command);
         }
       case 'clientinitiv':
+      case 'initivexpand':
         _onInitIv(command.params);
       case 'initivexpand2':
         _onInitExpand2(command.params);
