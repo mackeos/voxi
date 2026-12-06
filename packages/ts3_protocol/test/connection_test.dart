@@ -115,6 +115,7 @@ void main() {
       expect(view.ownClientId, 12);
       expect(view.server!.name, 'Loopback Server');
       expect(view.server!.maxClients, 32);
+      expect(view.server!.country, 'DE');
       expect(view.channels.keys, containsAll([1, 2, 3]));
       expect(view.channels[2]!.name, 'Gaming Room');
       expect(view.channels[3]!.name, '[spacer]─────');
@@ -373,6 +374,157 @@ void main() {
 
       expect(server.pongsReceived, [id]);
       expect(server.problems, isEmpty);
+    });
+  });
+
+  group('who else is on the server', () {
+    // What a plain list says of a client in another channel.
+    const elsewhere =
+        r'clid=21 cid=2 client_database_id=30 client_nickname=Far\sAway '
+        r'client_type=0';
+
+    void answerWith(FakeServer server, TsCommand command, List<String> rows) {
+      for (final row in rows) {
+        server.sendCommand(row);
+      }
+      server.sendCommand(
+        'error id=0 msg=ok return_code=${command.params['return_code']}',
+      );
+    }
+
+    test('the clients of other channels are asked for and added', () async {
+      await join();
+      server.onCommand = (server, command) => answerWith(server, command, [
+            elsewhere,
+            r'clid=22 cid=3 client_database_id=31 client_nickname=Quiet '
+                r'client_type=0 client_badges=overlord=1 client_country=DE '
+                r'client_servergroups=6,9 client_away=1 '
+                r'client_away_message=Back\ssoon',
+          ]);
+      final before = changes.length;
+
+      final listed = await connection.refreshClients();
+
+      expect(listed, 2);
+      final view = connection.view;
+      final far = view.clients[21]!;
+      expect(far.channelId, 2);
+      expect(far.nickname, 'Far Away');
+      expect(far.databaseId, 30);
+      final quiet = view.clients[22]!;
+      expect(quiet.channelId, 3);
+      expect(quiet.badges, 'overlord=1');
+      expect(quiet.country, 'DE');
+      expect(quiet.serverGroupIds, [6, 9]);
+      expect(quiet.away, isTrue);
+      expect(quiet.awayMessage, 'Back soon');
+      expect(view.clientsIn(2).map((client) => client.id), [13, 21]);
+      expect(eventsSince(before), [
+        isA<ClientEntered>().having((e) => e.client.id, 'id', 21),
+        isA<ClientEntered>().having((e) => e.client.id, 'id', 22),
+      ]);
+      expect(server.problems, isEmpty);
+    });
+
+    test('everything the view can show is asked for first', () async {
+      await join();
+      server.onCommand = (server, command) => answerWith(server, command, []);
+
+      await connection.refreshClients();
+
+      // The options come between the name and the return code.
+      final asked = server.commands[3];
+      expect(asked.name, 'clientlist');
+      expect(asked.params.keys.toSet(), {
+        '-uid',
+        '-away',
+        '-voice',
+        '-times',
+        '-groups',
+        '-info',
+        '-country',
+        '-badges',
+        'return_code',
+      });
+      expect(asked.params['return_code'], '1');
+    });
+
+    test('a server that refuses the additions gets asked for the plain list',
+        () async {
+      await join();
+      server.onCommand = (server, command) {
+        if (command.params.containsKey('-badges')) {
+          server.sendCommand(
+            'error id=512 msg=invalid\\sparameter '
+            'return_code=${command.params['return_code']}',
+          );
+          return;
+        }
+        answerWith(server, command, [elsewhere]);
+      };
+
+      expect(await connection.refreshClients(), 1);
+
+      final asked = server.commands.skip(3).toList();
+      expect(
+          asked.map((command) => command.name), ['clientlist', 'clientlist']);
+      expect(asked.map((command) => command.params['return_code']), ['1', '2']);
+      expect(connection.view.clients[21]!.nickname, 'Far Away');
+    });
+
+    test('a listed client the view knows keeps what the list leaves out',
+        () async {
+      await join();
+      // The plain list places the guest in another channel than the
+      // announcement did.
+      server.onCommand = (server, command) => answerWith(server, command, [
+            r'clid=13 cid=3 client_database_id=20 '
+                r'client_nickname=Guest\p1 client_type=0',
+          ]);
+      final before = changes.length;
+
+      await connection.refreshClients();
+
+      final guest = connection.view.clients[13]!;
+      expect(guest.channelId, 3);
+      // Said by the announcement and not by the list.
+      expect(guest.isChannelCommander, isTrue);
+      expect(guest.country, 'DE');
+      expect(eventsSince(before), [
+        isA<ClientUpdated>().having((e) => e.client.channelId, 'channel', 3),
+      ]);
+    });
+
+    test('a server that refuses the list leaves the view as it was', () async {
+      await join();
+      server.onCommand = (server, command) => server.sendCommand(
+            'error id=256 msg=command\\snot\\sfound '
+            'return_code=${command.params['return_code']}',
+          );
+      final before = connection.view;
+
+      await expectLater(
+        connection.refreshClients(),
+        throwsA(
+          isA<ServerErrorException>().having((e) => e.id, 'id', 256),
+        ),
+      );
+
+      expect(connection.view, same(before));
+      expect(connection.view.clients.keys, [12, 13]);
+    });
+
+    test('the list is not asked for before the connection is ready', () async {
+      final ready = await start(silent: true);
+      final failing = expectLater(ready, throwsA(anything));
+
+      await expectLater(
+        connection.refreshClients(),
+        throwsA(isA<NotConnectedException>()),
+      );
+
+      await connection.disconnect();
+      await failing;
     });
   });
 

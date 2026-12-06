@@ -413,6 +413,42 @@ class TsConnection {
     return pending.completer.future;
   }
 
+  /// Asks the server for everyone on it and adds them to the view.
+  ///
+  /// A server announces the clients of the channel this client joined, and
+  /// from then on everyone who connects, moves or leaves. Who sits in the
+  /// other channels is told only on request, so the connection asks once it
+  /// is ready. The list is asked for with everything the view can show, such
+  /// as badges, groups and countries; a server that refuses those additions
+  /// is asked for the plain list, which names the id, the channel, the
+  /// nickname and the type of each client. Completes with the number of
+  /// clients the server listed.
+  ///
+  /// A server that refuses both answers with a [ServerErrorException], and
+  /// the view keeps the clients that were announced.
+  Future<int> refreshClients({
+    Duration timeout = const Duration(seconds: 10),
+  }) async {
+    const additions = {
+      '-uid': '',
+      '-away': '',
+      '-voice': '',
+      '-times': '',
+      '-groups': '',
+      '-info': '',
+      '-country': '',
+      '-badges': '',
+    };
+    List<TsCommand> rows;
+    try {
+      rows = await command('clientlist', additions, timeout);
+    } on ServerErrorException {
+      rows = await command('clientlist', const {}, timeout);
+    }
+    _notifyView(_store.putClients([for (final row in rows) row.params]));
+    return rows.where((row) => row.params['clid'] != null).length;
+  }
+
   // ---- Handshake -------------------------------------------------------------
 
   void _sendInit1(Uint8List data) => _sendPacket(PacketTypes.init1, data, 0);

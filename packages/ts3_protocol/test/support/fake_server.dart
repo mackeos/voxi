@@ -114,16 +114,16 @@ class FakeServer {
 
   /// What `initserver` says; `aclid` is the client's own id.
   static const String initServer =
-      r'initserver virtualserver_id=1 virtualserver_name=Loopback\sServer virtualserver_welcomemessage=Welcome virtualserver_platform=Linux virtualserver_version=3.13.7 virtualserver_unique_identifier=bZF7f9pBmXpFs6NaDrIqU7qS4wA= virtualserver_maxclients=32 aclid=12';
+      r'initserver virtualserver_id=1 virtualserver_name=Loopback\sServer virtualserver_welcomemessage=Welcome virtualserver_platform=Linux virtualserver_version=3.13.7 virtualserver_unique_identifier=bZF7f9pBmXpFs6NaDrIqU7qS4wA= virtualserver_maxclients=32 virtualserver_country_code=DE aclid=12';
 
   static const String channelList =
       r'channellist cid=1 cpid=0 channel_order=0 channel_name=Lobby channel_flag_default=1 channel_topic=Welcome\sback|cid=2 cpid=1 channel_order=1 channel_name=Gaming\sRoom|cid=3 cpid=1 channel_order=2 channel_name=[spacer]─────';
 
   static const String ownClient =
-      r'notifycliententerview clid=12 cid=1 client_database_id=17 client_unique_identifier=oHd9xGhxq0aBs7NtCzOWu3iGtl0= client_nickname=Loopback\sMe client_servergroups=6,7 client_channel_group_id=8';
+      r'notifycliententerview cfid=0 ctid=1 reasonid=0 clid=12 client_database_id=17 client_unique_identifier=oHd9xGhxq0aBs7NtCzOWu3iGtl0= client_nickname=Loopback\sMe client_servergroups=6,7 client_channel_group_id=8';
 
   static const String otherClient =
-      r'notifycliententerview clid=13 cid=2 client_database_id=18 client_unique_identifier=nV8jG0uYxJTrW1zP3jKvQm9CsdE= client_nickname=Guest\p1 client_servergroups=6 client_channel_group_id=8 client_is_channel_commander=1 client_country=DE';
+      r'notifycliententerview cfid=0 ctid=2 reasonid=0 clid=13 client_database_id=18 client_unique_identifier=nV8jG0uYxJTrW1zP3jKvQm9CsdE= client_nickname=Guest\p1 client_servergroups=6 client_channel_group_id=8 client_is_channel_commander=1 client_country=DE';
 
   void start() {
     _subscription = transport.datagrams.listen(_onDatagram);

@@ -35,7 +35,7 @@ class ServerInfo {
         hostMessageMode: _int(p, 'virtualserver_hostmessage_mode'),
         iconId: _int(p, 'virtualserver_icon_id'),
         maxClients: _int(p, 'virtualserver_maxclients'),
-        country: p['virtualserver_country'] ?? '',
+        country: p['virtualserver_country_code'] ?? '',
       );
 
   final int id;
@@ -51,6 +51,8 @@ class ServerInfo {
   final int hostMessageMode;
   final int iconId;
   final int maxClients;
+
+  /// The country the server says it is in, as a two-letter code.
   final String country;
 
   ServerInfo merge(Map<String, String> p) {
@@ -69,7 +71,7 @@ class ServerInfo {
         'virtualserver_hostmessage_mode': '$hostMessageMode',
         'virtualserver_icon_id': '$iconId',
         'virtualserver_maxclients': '$maxClients',
-        'virtualserver_country': country,
+        'virtualserver_country_code': country,
       };
 }
 

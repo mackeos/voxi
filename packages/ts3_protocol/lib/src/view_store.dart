@@ -52,6 +52,43 @@ class ViewStore {
     return (_view, [ChannelAdded(channel)]);
   }
 
+  /// Adds or updates clients from rows that list them, as the answer to
+  /// `clientlist` does. Such a row names the client's channel `cid`, where an
+  /// announcement of one client says `ctid`. A client the view already knows
+  /// keeps what the row does not say; nothing is removed, because a client
+  /// that connected while the list was on its way is not in it.
+  (ServerView, List<ViewEvent>) putClients(
+    Iterable<Map<String, String>> rows,
+  ) {
+    final events = <ViewEvent>[];
+    var clients = _view.clients;
+    for (final row in rows) {
+      final id = _int(row['clid']);
+      if (id == 0) continue;
+      final params = {
+        ...row,
+        if (row['cid'] case final channel?) 'ctid': channel,
+      };
+      final existing = clients[id];
+      final client = (existing ?? ClientInfo(id: id)).merge(params);
+      clients = {...clients, id: client};
+      events.add(
+        existing == null ? ClientEntered(client) : ClientUpdated(client),
+      );
+    }
+    if (events.isEmpty) return (_view, events);
+    _view = ServerView(
+      server: _view.server,
+      ownClientId: _view.ownClientId,
+      channels: _view.channels,
+      clients: clients,
+      serverGroups: _view.serverGroups,
+      channelGroups: _view.channelGroups,
+      revision: _view.revision + 1,
+    );
+    return (_view, events);
+  }
+
   /// Applies one notification.
   (ServerView, List<ViewEvent>) apply(String name, Map<String, String> p) {
     final events = <ViewEvent>[];

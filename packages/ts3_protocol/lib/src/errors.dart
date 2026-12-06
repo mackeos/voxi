@@ -67,6 +67,13 @@ class ServerErrorException extends TsException {
   /// missing.
   final String extraMessage;
 
+  /// The server refused the connection because the security level of the
+  /// client's identity is below the one it requires (`could not validate
+  /// client identity`). A higher level is found by
+  /// [TsIdentity.upgradeTo]; the server does not say which level it wants, so
+  /// one is tried and raised until the server lets the client in.
+  bool get identityRefused => id == 519;
+
   @override
   String toString() =>
       'server error $id: $message${extraMessage.isEmpty ? '' : ' ($extraMessage)'}';
