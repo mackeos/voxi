@@ -1,0 +1,41 @@
+{
+  "serverName": "✦ Nova Lounge ✦ (preview with sample data, fictional names)",
+  "serverVersion": "3.13.7",
+  "platform": "Linux",
+  "ownChannelId": 1,
+  "clientCount": 11,
+  "channels": [
+    {"id": "1", "name": "📡 Lobby", "type": "permanent", "isDefault": true, "topic": "New here? Wait a moment and someone will say hello.", "description": "The lobby is the starting point for everyone. From here you can see every room on the server.", "users": [
+      {"id": "1", "name": "you", "isSelf": true, "country": "DE", "badges": "Overwolf=0", "serverGroups": ["Guest"], "channelGroup": "Guest"},
+      {"id": "2", "name": "Nova Admin", "country": "GB", "badges": "Overwolf=1", "serverGroups": ["Server Admin", "Moderator", "Support", "Event Team", "VIP", "Developer"], "channelGroup": "Channel Admin", "isChannelCommander": true, "talkPower": 75},
+      {"id": "3", "name": "quietguest", "inputMuted": true, "outputMuted": true, "serverGroups": ["Guest"]},
+      {"id": "4", "name": "On a break", "away": true, "country": "FR", "serverGroups": ["Regular", "VIP"], "badges": "Overwolf=0"}
+    ]},
+    {"id": "s1", "name": "[cspacer]🌐 𝐍𝐨𝐯𝐚 𝐋𝐨𝐮𝐧𝐠𝐞 🌐", "type": "permanent"},
+    {"id": "s2", "name": "[spacer0]┏━━━━━━━━━━━━━━━━━━━━━━━┓", "type": "permanent"},
+    {"id": "s3", "name": "[spacer1]┣ ① Cᴏᴍᴍᴜɴɪᴛʏ", "type": "permanent"},
+    {"id": "s4", "name": "[spacer2]┗━━━━━━━━━━━━━━━━━━━━━━━┛", "type": "permanent"},
+    {"id": "2", "name": "💬 Chat Room", "type": "permanent", "userLimit": 32, "users": [
+      {"id": "5", "name": "Lena", "country": "NL", "badges": "Overwolf=1", "serverGroups": ["Regular", "Event Team", "VIP"], "isRecording": true},
+      {"id": "6", "name": "Pavel", "country": "CZ", "serverGroups": ["Regular"], "idleMillis": 7200000},
+      {"id": "7", "name": "Aiko", "country": "JP", "serverGroups": ["Regular", "VIP"], "talkPower": 25}
+    ]},
+    {"id": "3", "name": "🎮 Game Night", "type": "semi_permanent", "users": [], "children": [
+      {"id": "31", "name": "⚔️ Squad A", "type": "temporary", "neededTalkPower": 10, "users": [
+        {"id": "8", "name": "Rook", "country": "US", "talkPower": 20, "serverGroups": ["Regular", "VIP"]},
+        {"id": "9", "name": "newbie", "country": "", "mutedByChannel": true, "talkPower": 0, "serverGroups": ["Guest"]}
+      ]},
+      {"id": "32", "name": "🔒 Strategy", "type": "permanent", "hasPassword": true, "topic": "Ask a moderator for the password.", "iconId": 30016466}
+    ]},
+    {"id": "5", "name": "[*spacer]─", "type": "permanent"},
+    {"id": "6", "name": "[*spacer1]═──", "type": "permanent"},
+    {"id": "7", "name": "🎧 Music", "type": "permanent", "iconId": 1001, "users": [
+      {"id": "10", "name": "DJ set", "country": "SE", "isRecording": true, "isPrioritySpeaker": true, "serverGroups": ["Regular", "DJ"], "badges": "Overwolf=0"}
+    ]},
+    {"id": "8", "name": "[rspacer]ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ᴠɪꜱɪᴛɪɴɢ", "type": "permanent"},
+    {"id": "9", "name": "——> Away", "type": "temporary", "users": [
+      {"id": "11", "name": "sleepy", "away": true, "country": "AT", "serverGroups": ["Regular"]}
+    ]},
+    {"id": "10", "name": "[spacer9].", "type": "permanent"}
+  ]
+}

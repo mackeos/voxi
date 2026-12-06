@@ -1,0 +1,18 @@
+{
+  "serverName": "Sunday Gaming (preview with sample data, fictional names)",
+  "platform": "Windows",
+  "ownChannelId": 1,
+  "clientCount": 3,
+  "channels": [
+    {"id": "1", "name": "Lobby", "type": "permanent", "isDefault": true, "users": [
+      {"id": "1", "name": "you", "isSelf": true, "country": "DE", "badges": "Overwolf=0", "serverGroups": ["Normal"], "channelGroup": "Guest"},
+      {"id": "2", "name": "Mia", "country": "AT", "serverGroups": ["Normal"], "channelGroup": "Guest"}
+    ]},
+    {"id": "2", "name": "Room 1", "type": "semi_permanent", "users": [
+      {"id": "3", "name": "Tom", "talking": true, "country": "CH", "badges": "Overwolf=1", "serverGroups": ["Normal"], "channelGroup": "Guest"}
+    ], "children": [
+      {"id": "3", "name": "Room 1.1", "type": "temporary"}
+    ]},
+    {"id": "4", "name": "AFK", "type": "semi_permanent"}
+  ]
+}

@@ -16,11 +16,19 @@ void main() {
           <String, dynamic>{'name': 'bob', 'inputMuted': true, 'away': true},
         ],
         'children': <Map<String, dynamic>>[
-          <String, dynamic>{'id': '2a', 'name': 'Minecraft', 'type': 'temporary'},
+          <String, dynamic>{
+            'id': '2a',
+            'name': 'Minecraft',
+            'type': 'temporary'
+          },
         ],
       },
       // A spacer is a real channel in the model, with its raw name intact.
-      <String, dynamic>{'id': '3', 'name': '[cSpacer0]community', 'type': 'permanent'},
+      <String, dynamic>{
+        'id': '3',
+        'name': '[cSpacer0]community',
+        'type': 'permanent'
+      },
       <String, dynamic>{
         'id': '4',
         'name': 'Secrets',

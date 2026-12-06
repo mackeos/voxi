@@ -11,6 +11,10 @@ dependencies:
     sdk: flutter
   drift: ">=2.20.0 <3.0.0"
   sqlite3_flutter_libs: ">=0.5.0 <0.6.0"
+  path_provider: ">=2.1.0 <3.0.0"
+  # The protocol core, by path: it is not published.
+  ts3_protocol:
+    path: packages/ts3_protocol
 
 dev_dependencies:
   flutter_test:

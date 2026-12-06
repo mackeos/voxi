@@ -58,3 +58,10 @@ extensions. Planned sequence: receive-first (decode + render in the TeaSpeak
 dialect), then sending (camera, then screen). Gated by capability flags — on a
 TeamSpeak 3 server these features do not appear in the UI. Same honest-status
 reporting as every other feature.
+
+## Interop notes added on 2026-12-06
+
+| Server | Version | Platform | Date | What worked | What did not work |
+| --- | --- | --- | --- | --- | --- |
+| TeaSpeak | 1.5.6 [Build: 1622017409] | Linux | 2026-12-06 | Joining with an identity of security level 9; the channel tree (117 channels); the list of everyone online; badges of clients that carry one | Identity of level 0 refused (`error id=519`); `channelclientlist` refused (`error id=256 command not found`) |
+| TeamSpeak 3 | not tested live | none | none | nothing recorded yet | The protocol core is written against the published TeamSpeak 3 command set and is covered by tests with recorded answers, but no live TeamSpeak 3 server has been tried. |

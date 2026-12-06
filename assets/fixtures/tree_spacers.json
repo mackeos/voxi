@@ -1,5 +1,5 @@
 {
-  "serverName": "Spacer Styles Fixture (M0, fictional names)",
+  "serverName": "Spacer Styles Fixture (fictional names)",
   "channels": [
     {"id": "a", "name": "[lSpacer0]top area", "type": "permanent"},
     {"id": "b", "name": "[*spacer0]___", "type": "permanent"},
@@ -13,6 +13,8 @@
     {"id": "j", "name": "[rSpacer2].", "type": "permanent"},
     {"id": "k", "name": "General Voice", "type": "permanent"},
     {"id": "l", "name": "[xSpacer0]unknown style must stay verbatim", "type": "permanent"},
-    {"id": "m", "name": "[lSpacer]no numeric suffix stays verbatim", "type": "permanent"}
+    {"id": "m", "name": "[lSpacer]left aligned without a number", "type": "permanent"},
+    {"id": "n", "name": "[*spacer]-=", "type": "permanent"},
+    {"id": "o", "name": "[spacer3]no letter means left aligned", "type": "permanent"}
   ]
 }

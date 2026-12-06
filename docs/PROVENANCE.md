@@ -66,3 +66,9 @@ appended here with the date and what was taken from it.
 - RFC 6979, Deterministic Usage of the Digital Signature Algorithm (DSA) and
   Elliptic Curve Digital Signature Algorithm (ECDSA) — test vectors,
   2026-12-06. https://www.rfc-editor.org/rfc/rfc6979
+
+## Notes added on 2026-12-06
+
+- **Live server (public TeaSpeak server; its address is left out on purpose, see D16).** Observed directly on 2026-12-06 with brief, read-only connections: TeaSpeak 1.5.6 [Build: 1622017409] on Linux; 117 channels, 107 of them top-level; an identity of security level 0 was refused with `error id=519 could not validate client identity`, one of level 9 was accepted; `clientlist` with additions was answered; `channelclientlist` was refused with `error id=256 command not found`; the badge `Overwolf` was sent as `0` for ten clients and as `1` for two; two listed rows were server query clients. Spacer names seen: `[cspacer]`, `[spacer0]`, `[*spacer]`, `[rspacer]`.
+- **Sample trees.** `assets/fixtures/tree_variety.json`, `tree_plain.json`, `tree_spacers.json` and `tree_deep.json` are written for this project. Every name in them is fictional; the shapes follow what the live server showed.
+- **Spacer rules.** The spacer page of the TserverHQ wiki that is cited earlier in this file could not be opened again on 2026-12-06. The rules the app follows were therefore checked against the names seen live and against the examples in the fixture `tree_spacers.json`.

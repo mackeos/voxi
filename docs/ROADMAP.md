@@ -59,3 +59,8 @@ iteration sizes are set with the owner as real velocity becomes known.
 3. Revisit **legacy codec decoding** (D08) and the **legacy handshake** (D07)
    if real-server data justifies them.
 4. TeamSpeak 6 — out of scope unless the owner explicitly expands it.
+
+## Progress of M1 recorded on 2026-12-06
+
+- Done: the protocol core as a separate Dart package with tests checked against reference answers; a live read-only sync; the Flutter app with three areas, saved servers, connecting in steps, a live channel tree in the server's own shape, and honest status labels throughout.
+- Still open in M1: the checks of the repository running green with the new job for the protocol package; a live check against a TeamSpeak 3 server; the alpha build for this milestone.

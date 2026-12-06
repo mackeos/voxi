@@ -58,3 +58,11 @@ the status-honesty checklist in the PR template.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Milestone M1, progress of 2026-12-06
+
+- The app has three areas: **Connections**, **Workspace** and **Settings**. The identity is a section of Settings.
+- Not connected, the Workspace shows sample trees in the shape of real servers, each marked as mocked.
+- Connected, the Workspace shows the channel tree of the server as it is now: spacers in every style the server uses, symbols in names, who is where, badges and group names. This is read-only: there is no voice and no channel switching in this milestone.
+- A server that refuses the identity of this client is answered with a stronger identity, automatically.
+- Checked live against a public TeaSpeak server (TeaSpeak 1.5.6). A TeamSpeak 3 server has not been tried live yet.

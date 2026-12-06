@@ -8,3 +8,5 @@ analyzer:
     # needs the new package's documentation; until then the deprecation
     # infos are suppressed so `flutter analyze` stays actionable.
     deprecated_member_use: ignore
+  exclude:
+    - build/**

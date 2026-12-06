@@ -94,3 +94,11 @@ committed. The reference implementations they run are not committed.
 2. Read-only live check against the TeaSpeak server the owner offered, then
    against a TeamSpeak 3 server; record server versions and any differences.
 3. UI/UX pass and the app integration listed under M1 state.
+
+## State of 2026-12-06, M1 app work
+
+- **Branch.** `m1/protocol-core-and-ui`. The protocol core is committed; the app work of this day is committed in the commit that carries this line.
+- **What is in the app.** Three areas (Connections, Workspace, Settings). Saved servers, connecting in four steps, a live read-only channel tree with spacers, badges and group names, a filter, detail sheets for a channel and a person, a connection log that is off by default, theme choice, identity section with raising on request.
+- **Not done.** The workflow job for `packages/ts3_protocol` was added to `.github/workflows/checks.yml` but has not been seen green. No TeamSpeak 3 server has been tried live. The app was not yet connected to the public TeaSpeak server through its own session flow; the protocol package was.
+- **Next actions.** (1) Push and read the result of the checks. (2) One read-only connection through the app to a TeamSpeak 3 server, and one to the public TeaSpeak server, to confirm what the tree shows. (3) Start M2: keeping the identity in the device keystore, switching channels, importing and exporting identities.
+- **Servers contacted from this workspace.** The public TeaSpeak server the owner named, with brief read-only connections only. Its address and the address of any other server are not written into the repository.

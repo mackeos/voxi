@@ -63,3 +63,12 @@ connection quality). Server-reported states are always distinguished from
 local controls. Actions unavailable due to permissions are disabled with an
 explanation where the client can know; otherwise the server's refusal is
 reported clearly.
+
+## Files added by the M1 app work on 2026-12-06
+
+- `lib/app/services.dart`: opens the database and the preferences, owns the session controller, and remembers the theme and the default nickname.
+- `lib/session/identity_store.dart`: the identity of this launch and the raising of its security level.
+- `lib/session/session_controller.dart`: one connection at a time, its steps, the raising of the identity when the server asks for it, the request for everyone online, and the connection log. Tests hand it another way of opening a connection, so no network is needed.
+- `lib/domain/badges.dart`, `lib/domain/spacers.dart`, `lib/domain/server_tree.dart`: what the server sent, turned into what the tree shows. A spacer is still a channel; its tag is only interpreted for drawing.
+- `lib/presentation/connections/`, `lib/presentation/workspace/`, `lib/presentation/settings/`: the three areas of the app.
+- `lib/persistence/stores.dart`: saved servers, bookmarks, display preferences.
