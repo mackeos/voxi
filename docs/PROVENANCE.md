@@ -48,3 +48,21 @@ appended here with the date and what was taken from it.
   https://pub.dev/documentation/pointycastle/latest/ , https://pub.dev/packages/opus_flutter
 - Android platform documentation — foreground-service microphone type, audio
   focus. https://developer.android.com
+- TypeScript reference client `@honeybbq/teamspeak` (MIT, Copyright 2026
+  BBQ) — consulted 2026-12-06 for the structure of the Init1 handshake, the
+  key exchange, the license chain, the command codec and the QuickLZ block
+  layout. voxi's Dart code is an independent implementation; its tests compare
+  against values recorded from this client. No source of it is in the
+  repository.
+- `@noble/curves` 2.4.0 (MIT) — consulted 2026-12-06 only to run the
+  reference client in a scratch project. Not a dependency of voxi.
+- QuickLZ 1.5.0, the original C compressor (GPL) — consulted 2026-12-06 only
+  to compress test blocks. No QuickLZ code is in the repository; the Dart
+  decoder follows the published block layout.
+- PyCryptodome 3.23.0 — consulted 2026-12-06 as an independent AES-EAX
+  implementation to cross-check the session encryption.
+- RFC 4493, The AES-CMAC Algorithm — test vectors, 2026-12-06.
+  https://www.rfc-editor.org/rfc/rfc4493
+- RFC 6979, Deterministic Usage of the Digital Signature Algorithm (DSA) and
+  Elliptic Curve Digital Signature Algorithm (ECDSA) — test vectors,
+  2026-12-06. https://www.rfc-editor.org/rfc/rfc6979

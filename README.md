@@ -3,9 +3,7 @@
 **voxi** is an independent, open-source Android voice client for existing
 TeamSpeak 3 and TeaSpeak servers. It is unofficial and unaffiliated: no
 TeamSpeak Systems code, branding or SDK, no mandatory backend, no telemetry.
-The product was previously developed under the working title `TeamGap3`; the
-owner renamed the repository to `mackeos/voxi` on 2026-12-05. Product name:
-**voxi** (Android package id `com.mackeos.voxi`).
+Product name: **voxi** (Android package id `com.mackeos.voxi`).
 
 The central product principle: **reinvent the client experience, not the
 server model.** The server's channel tree — hierarchy, ordering, spacers,
@@ -13,7 +11,11 @@ users, groups and permissions — is authoritative and rendered faithfully.
 
 ## Status
 
-Pre-alpha — milestone **M0 (foundations)** in progress. The app skeleton is in
+Pre-alpha — milestone **M0 (foundations)** complete and reviewed by the
+owner on 2026-12-06; milestone **M1 (protocol core)** is in progress. The
+pure-Dart protocol package (`packages/ts3_protocol`) is in the repository and
+its unit tests check it against recorded reference values, but it is not yet
+connected to the app. The app skeleton is in
 the repository: Flutter app shell with the four approved areas, the dark-first
 design token system, the fixture-driven channel-tree and spacer rendering
 engine, and persistence schema v1 (Drift). Tests cover the spacer rules, the

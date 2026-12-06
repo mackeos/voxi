@@ -1,16 +1,18 @@
 # Session restore
 
 Purpose: any future session (or a lost sandbox) can resume exactly where the
-last one left off. Kept secret-free and committed. Last updated: 2026-12-05.
+last one left off. Kept secret-free and committed. Last updated: 2026-12-06.
 
 ## Project identity
 
-- Product name: **voxi** (renamed from working title `TeamGap3` on 2026-12-05)
+- Product name: **voxi** (the pre-approval working title is not used anywhere
+  in the repository, per decision D14; re-checked on 2026-12-06 with a
+  case-insensitive search over the whole tree)
 - Android package id: `com.mackeos.voxi`
-- Repository: `https://github.com/mackeos/voxi` — the owner renamed it from
-  `mackeos/TeamGap3` on 2026-12-05 during approval; the old URL redirects;
-  public; default branch: **master** — append-only pushes, no force-push, no
-  deletions without owner approval
+- Repository: `https://github.com/mackeos/voxi` — public; default branch:
+  **master** — append-only pushes, no force-push, no deletions without owner
+  approval. Branch protection and the repository description/topics were set
+  up by the owner on 2026-12-06.
 - Git identity (repo-local config): `Mackeos`
   `<29227187+mackeos@users.noreply.github.com>` — GH007 requires the noreply
   address in author/committer/tagger fields; verify before every commit/tag.
@@ -20,57 +22,55 @@ last one left off. Kept secret-free and committed. Last updated: 2026-12-05.
 
 ## Approved decisions
 
-See [DECISIONS.md](DECISIONS.md) (D01–D12, approved 2026-12-05). Highlights:
-API 26 minimum; MIT; master kept; legacy handshake/codecs skipped for v0.1;
-file transfer post-v0.1.0; TeaSpeak video & screen sharing added post-v0.1.0
-(receive-first); versioning `vX.Y.Z+build`.
+See [DECISIONS.md](DECISIONS.md) (D01–D14; D15–D18 record the owner's
+direction from 2026-12-06 and the testing method of the protocol core).
 
 ## Milestone state
 
-- [x] M0: repository bootstrap — LICENSE, README, docs set, issue/PR
-      templates, CI check workflow — **pushed to master on 2026-12-05**
-      (commit ac7a26c, followed by the D13 rename-docs commit)
-- [ ] M0: repository description/topics — pending admin-scope access
-- [ ] M0: branch protection on master — pending admin-scope access
-- [x] M0: Flutter app shell + navigation — DONE: `lib/app/voxi_app.dart`
-      (IndexedStack shell, 4 areas per approved IA, dark-first via ThemeMode).
-      **Note: no Flutter/Dart/Android SDK in the development sandbox** —
-      builds and tests run in GitHub Actions; Android scaffolding is
-      generated in CI via `flutter create --platforms android --org
-      com.mackeos --project-name voxi .` (applicationId com.mackeos.voxi),
-      not committed.
-- [x] M0: design tokens + core components — DONE: `lib/design/tokens.dart`
-      (color seed, spacing/radii/type/tree scales, dark+light themes),
-      `lib/design/status.dart` (HonestStatus enum + StatusChip encoding the
-      brief's honesty taxonomy).
-- [x] M0: channel-tree + spacer rendering engine with JSON fixtures — DONE:
-      `lib/domain/spacers.dart` (conservative recognition, conventions
-      verified from TserverHQ source, incl. the 5 filler tokens and the
-      `.` blank trick), `lib/domain/server_tree.dart` (model + fixture
-      parser), `lib/presentation/workspace/channel_tree_view.dart`
-      (verbatim rendering: no re-sort/re-label, client-side collapse,
-      password lock, counts vs limits, user states, non-interactive
-      spacers), fixtures in `assets/fixtures/` (deep tree + spacer styles
-      incl. unknown-tag verbatim cases).
-- [x] M0: Drift schema v1 — DONE: `lib/persistence/schema.dart` (ServerProfiles,
-      Bookmarks, DisplayPreferences, IdentityMetadata; keys stay out of SQL).
-      Codegen (`build_runner`) runs in CI before analyze/test.
-- [ ] M0: dependency & license audit — not started (opus_flutter/opus_dart
-      recency flagged; pointycastle covers AES-EAX/ECDSA/SHA-1/ECDH, no XTEA)
-- [ ] M0: installable APK review + design review with owner — debug APK is
-      built as CI artifact `voxi-debug-apk` on every push
+M0 is complete. The Flutter app shell, design tokens, the fixture-driven
+channel-tree and spacer engine and Drift schema v1 are unchanged; the owner
+reviewed the debug APK on 2026-12-06 and accepted the mock workspace. Open
+work is tracked under M1 below.
+
+## M1 state (branch `m1/protocol-core-and-ui`)
+
+- [x] Protocol package `packages/ts3_protocol` — pure Dart, depends only on
+  `crypto` and `pointycastle`. Implemented: packet headers, Init1 steps 0–4
+  and the RSA puzzle, the `clientinitiv` and `clientek` key-exchange paths,
+  AES-EAX session keys, license chains, P-256 and Ed25519 helpers, command
+  parsing/building with escaping and row splitting, QuickLZ level-1
+  decompression, the packet-id generation window, and a view store that turns
+  server commands into a channel and client tree. Its tests are checked
+  against values recorded from the implementation it was derived from and
+  from independent sources (RFC 4493, RFC 6979, PyCryptodome, the original
+  QuickLZ compressor).
+- [ ] Connection-level tests against a loopback fake server: both
+  handshake paths, the welcome sequence, acknowledgements, resending,
+  fragmentation, `command()`, `disconnect()`. Start by reading
+  `lib/src/connection.dart`.
+- [ ] Read-only live check against a real server (see "Compatibility /
+  endpoints").
+- [ ] UI/UX: Identities leaves the main navigation and moves to Settings;
+  a more modern design; user badges from server groups, channel groups and
+  client flags; fixtures with varied channels, spacers and symbols; a
+  `ServerTree.fromView(ServerView)` bridge from the live view to the
+  existing tree renderer.
+- [ ] App integration: connection profiles lead to a live workspace that
+  reports its true status; the app depends on the package by path.
+- [ ] CI job for `packages/ts3_protocol` (`dart analyze`, `dart test`).
 
 ## Compatibility / endpoints
 
-- pentu.eu — owner's personal-use third-party TeamSpeak endpoint (D06).
-  Read-only, conservative rates, no modifications. Address intentionally NOT
-  committed; it is held in the agent's local working notes
-  (`/home/z/my-project/scripts/voxi-local-notes.md` in the workspace — durable
-  across sandbox recycles, not pushed). 2026-12-05 probe inconclusive (sandbox
-  blocks outbound; domain sits behind a CDN) — confirm server type/ports on
-  first live contact.
-- TeaSpeak endpoint: still needed before M4 (owner-hosted or approved
-  self-hosting).
+- pentu.eu — a third-party TeamSpeak endpoint named by the owner earlier
+  (D06). Read-only, conservative rates, no modifications. The address is
+  intentionally NOT committed; it is held in the agent's local working notes
+  (`/home/z/my-project/scripts/voxi-local-notes.md` in the workspace — not
+  pushed). Not yet contacted.
+- tssv.ir — a public TeaSpeak server the owner offered for testing on
+  2026-12-06. The owner does not run it. Policy (D16): manual, read-only,
+  low-rate checks only; a few attempts, spaced out; no automated CI traffic;
+  the address is not committed to the repository. Not yet contacted — no
+  live behaviour of this server is known yet.
 
 ## Credential policy
 
@@ -78,18 +78,19 @@ No tokens, passwords, keystores or identity exports ever enter the repository,
 docs or CI logs. Owner-provided fine-grained PAT used transiently for API/push
 access only. CI runs a committed-secret scan as a guardrail.
 
+## Working outside the repository
+
+The development sandbox has its own toolchain, kept outside the repository:
+Dart SDK at `scripts/tooling/dart-sdk/dart-sdk`, pub cache at
+`scripts/tooling/pub-cache`, and a Flutter SDK under `scripts/tooling/`.
+Test vectors are produced by scripts in the agent's workspace
+(`scripts/voxi_*.py`, `.mjs`, `.c`), never by anything inside the repository,
+and only the resulting JSON under `packages/ts3_protocol/test/vectors/` is
+committed. The reference implementations they run are not committed.
+
 ## Next actions (in order)
 
-1. Set repo description/topics + branch protection once admin access exists.
-2. **Material migration**: Flutter stable 3.50.x deprecated
-   `package:flutter/material.dart` in favor of
-   `package:material_ui/material_ui.dart` (deprecated after v3.47). Suppressed
-   via `deprecated_member_use: ignore` in `analysis_options.yaml` for M0;
-   evaluate the real migration with the package's docs in M0 finish / early
-   M1 (one mechanical import swap across lib/ + test/ if the API is a
-   re-export).
-3. M0 finish: dependency & license audit; owner design review of the mock
-   workspace (APK artifact `voxi-debug-apk` from CI, or `flutter build apk`).
-4. M1 prep: confirm pentu.eu reachability/type from an unrestricted network;
-   obtain a TeaSpeak endpoint; full review of the community protocol paper
-   (ReSpeak/tsdeclarations), then start the pure-Dart transport.
+1. Loopback connection tests for `packages/ts3_protocol`.
+2. Read-only live check against the TeaSpeak server the owner offered, then
+   against a TeamSpeak 3 server; record server versions and any differences.
+3. UI/UX pass and the app integration listed under M1 state.

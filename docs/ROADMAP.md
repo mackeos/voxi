@@ -10,8 +10,35 @@ iteration sizes are set with the owner as real velocity becomes known.
 - [x] Design tokens and first core components (honesty status labels)
 - [x] Channel-tree + spacer rendering engine driven by JSON fixtures
 - [x] Drift schema v1 (profiles, bookmarks, display prefs, identity metadata)
-- [ ] Dependency & license audit
-- [ ] Installable APK review + design review with owner
+- [x] Dependency & license audit (2026-12-06: pointycastle 4.0.0, crypto 3.0.8,
+  drift 2.35.4, sqlite3_flutter_libs `<0.6.0`, flutter_lints 6.0.0, lints 6.1.0,
+  test 1.33.0)
+- [x] Installable APK review + design review with owner (2026-12-06: the mock
+  workspace was accepted; findings for M1 are that real servers differ in
+  channels, spacers, symbols and user badges, that the design should become
+  more modern, and that Identities does not belong in the main navigation)
+
+## M1 progress
+
+- [x] Pure-Dart protocol package (`packages/ts3_protocol`): packet format,
+  Init1 handshake and puzzle, both key-exchange paths, AES-EAX session
+  encryption, license chain, command codec with escaping and row splitting,
+  QuickLZ level-1 decompression, packet-id generation window, and a view
+  store that turns server commands into a channel and client tree — covered
+  by unit tests checked against recorded reference values
+- [x] Minimal identity generation (P-256 key, unique id, security level,
+  improving a key to a required level)
+- [ ] Connection-level tests against a loopback fake server (handshake paths,
+  welcome sequence, acknowledgements, resending, fragmentation)
+- [ ] Read-only live sync against a real server, including a TeaSpeak
+  handshake spike
+- [ ] UI/UX: three destinations in the main navigation (Identities moves to
+  Settings), a more modern design, user badges, fixtures that show servers
+  with different channels, spacers and symbols
+- [ ] App integration: connection profiles lead to a live workspace that
+  reports its true status
+- [ ] Alpha APK that browses a real server (labeled: no voice, no channel
+  switching)
 
 ## Milestones
 
