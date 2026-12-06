@@ -71,10 +71,11 @@ void main() {
     expect(rows.single.securityLevel, 7);
     expect(rows.single.isDefault, isFalse);
     // There is deliberately no column anywhere in schema v1 that could hold
-    // a private key; the generated table column list proves it.
+    // a private key; the generated table column list proves it. Drift maps
+    // getter names to snake_case SQL column names.
     expect(
       db.identityMetadata.columnsByName.keys,
-      <String>{'uid', 'nickname', 'securityLevel', 'isDefault', 'createdAt'},
+      <String>{'uid', 'nickname', 'security_level', 'is_default', 'created_at'},
     );
   });
 }
