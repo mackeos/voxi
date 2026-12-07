@@ -38,9 +38,8 @@ Future<AppServices> startApp(WidgetTester tester, StandInOpener opener) async {
       open: opener.open,
     ),
   );
-  // Drift closes its database with timers, and under the test's fake time
-  // those never fire: the closing runs in real time instead.
-  addTearDown(() => tester.runAsync(services.close));
+  // Kept for the shutdown at the end of the test (see [shellTest]).
+  _app = services;
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.resetPhysicalSize);
@@ -98,6 +97,35 @@ Future<void> letTheAttemptFinish(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// The services of the app the running test started; [shellTest] shuts them
+/// down once the test body is over.
+AppServices? _app;
+
+/// Unmounts the app and closes its services inside the test's own fake time.
+/// Drift keeps a cache timer alive for a while after a stream query stops
+/// being listened to, and only a proper close removes it; the close runs
+/// while the pumps of the body still work, so no timer outlives the test.
+Future<void> shutDownApp(WidgetTester tester, AppServices services) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  services.sessions.dispose();
+  final Future<void> closing = services.database.close();
+  // Advance the fake clock: drift's cache timers fire, the close finishes.
+  await tester.pump(const Duration(seconds: 5));
+  await tester.pump(const Duration(seconds: 5));
+  await closing;
+}
+
+/// A whole-app test that always shuts the app down before it ends. The
+/// shutdown runs in the body, not in a tearDown: the pending-timer check
+/// runs between the body and the tearDowns, and the runner's own unmount
+/// would then leave drift's closing timers pending.
+void shellTest(String description, Future<void> Function(WidgetTester) body) {
+  testWidgets(description, (WidgetTester tester) async {
+    await body(tester);
+    await shutDownApp(tester, _app!);
+  });
+}
+
 /// Closes an open sheet by tapping beside it.
 Future<void> closeSheet(WidgetTester tester) async {
   await tester.tapAt(const Offset(5, 300));
@@ -105,7 +133,7 @@ Future<void> closeSheet(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('three areas, the workspace first, and no tab for identities',
+  shellTest('three areas, the workspace first, and no tab for identities',
       (WidgetTester tester) async {
     await startApp(tester, StandInOpener());
 
@@ -140,7 +168,7 @@ void main() {
     expect(statusChip(HonestStatus.placeholder), findsWidgets);
   });
 
-  testWidgets('a server is added, and connecting to it shows its tree',
+  shellTest('a server is added, and connecting to it shows its tree',
       (WidgetTester tester) async {
     // The server lets the client in only when the test says so, so that the
     // steps in between can be looked at.
@@ -213,7 +241,7 @@ void main() {
         <String>['connect', 'refresh', 'disconnect']);
   });
 
-  testWidgets(
+  shellTest(
       'a server that cannot be reached is explained, and can be tried again',
       (WidgetTester tester) async {
     final StandInOpener opener = StandInOpener()..unreachable = true;
@@ -250,11 +278,15 @@ void main() {
     opener.unreachable = false;
     await tester.tap(find.widgetWithText(FilledButton, 'Try again'));
     await letTheAttemptFinish(tester);
+    debugPrint(
+      'calls=${opener.connections.isEmpty ? '-' : opener.connections.last.calls.join(',')} '
+      'texts=${find.bySubtype<Text>().evaluate().map((Element e) => (e.widget as Text).data ?? '').take(24).join(' | ')}',
+    );
     expect(find.text('Stand-in Server'), findsOneWidget);
     expect(opener.connections, hasLength(1));
   });
 
-  testWidgets('the theme and the connection log follow the settings',
+  shellTest('the theme and the connection log follow the settings',
       (WidgetTester tester) async {
     final AppServices services = await startApp(tester, StandInOpener());
     Brightness brightness() =>
@@ -283,7 +315,7 @@ void main() {
     expect(find.textContaining('under its menu'), findsOneWidget);
   });
 
-  testWidgets('a channel and a person each open a sheet with what is known',
+  shellTest('a channel and a person each open a sheet with what is known',
       (WidgetTester tester) async {
     await startApp(tester, StandInOpener());
 

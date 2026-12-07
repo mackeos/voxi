@@ -11,8 +11,9 @@ import 'package:ts3_protocol/ts3_protocol.dart';
 class StandInConnection implements TsConnection {
   StandInConnection(this.onConnect);
 
-  /// What `connect()` does: a test makes it return a view or throw.
-  final Future<ServerView> Function() onConnect;
+  /// What `connect()` does: a test makes it return a view or throw. Without
+  /// one, the connection answers with the stand-in's own server view.
+  final Future<ServerView> Function()? onConnect;
 
   /// What the connection was asked to do, in order.
   final List<String> calls = <String>[];
@@ -27,7 +28,10 @@ class StandInConnection implements TsConnection {
   @override
   Future<ServerView> connect() {
     calls.add('connect');
-    return onConnect();
+    final Future<ServerView> Function()? callback = onConnect;
+    return callback != null
+        ? callback()
+        : Future<ServerView>.value(standInView());
   }
 
   @override
@@ -87,7 +91,7 @@ class StandInOpener {
     if (unreachable) {
       throw const SocketException('Connection refused');
     }
-    final StandInConnection connection = StandInConnection(onConnect!)
+    final StandInConnection connection = StandInConnection(onConnect)
       ..refuseListing = refuseListing;
     connections.add(connection);
     return connection;
