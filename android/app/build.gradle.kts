@@ -7,7 +7,9 @@ plugins {
 android {
     namespace = "com.example.voxi"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // The NDK is not needed for this build: every native library the app
+    // ships comes prebuilt in its plugins. Downloading an NDK on demand
+    // would take gigabytes this workspace does not have.
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

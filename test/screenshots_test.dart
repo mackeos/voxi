@@ -43,9 +43,35 @@ Future<void> show(WidgetTester tester, AppServices services) async {
   await tester.pumpAndSettle();
 }
 
+/// Widget tests draw text with the placeholder test font: solid boxes.
+/// Loading the real families makes the shots readable: Roboto and the icon
+/// font come from the SDK's cache, the emoji font from the system.
+Future<void> loadRealFonts() async {
+  const String sdk =
+      '/home/z/my-project/scripts/tooling/flutter/sdk/bin/cache/artifacts';
+  final List<(String, String)> faces = <(String, String)>[
+    ('$sdk/material_fonts/Roboto-Regular.ttf', 'Roboto'),
+    ('$sdk/material_fonts/Roboto-Bold.ttf', 'Roboto'),
+    ('$sdk/material_fonts/MaterialIcons-Regular.otf', 'MaterialIcons'),
+    ('/usr/share/fonts/truetype/emoji/NotoColorEmoji.ttf', 'Roboto'),
+  ];
+  final Map<String, FontLoader> loaders = <String, FontLoader>{};
+  for (final (String path, String family) in faces) {
+    final File file = File(path);
+    if (!file.existsSync()) continue;
+    (loaders[family] ??= FontLoader(family)).addFont(
+      Future<ByteData>.value(ByteData.view(file.readAsBytesSync().buffer)),
+    );
+  }
+  for (final FontLoader loader in loaders.values) {
+    await loader.load();
+  }
+}
+
 void main() {
   testWidgets('the screens of this version, at phone size',
       (WidgetTester tester) async {
+    await loadRealFonts();
     final StandInOpener opener = StandInOpener();
     final AppServices services = await startApp(tester, opener);
 
@@ -84,7 +110,7 @@ void main() {
     await snap(tester, '05-workspace-live');
 
     // 6. The sheet about a person of the tree.
-    await tester.tap(find.byIcon(Icons.more_vert_rounded).first);
+    await tester.tap(find.text('Tester'));
     await tester.pumpAndSettle();
     await snap(tester, '06-user-sheet');
     await tester.tapAt(const Offset(5, 300));
