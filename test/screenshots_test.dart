@@ -73,6 +73,12 @@ Future<void> loadRealFonts() async {
 void main() {
   testWidgets('the screens of this version, at phone size',
       (WidgetTester tester) async {
+    // This is a rendering tool, not a behavior test: the behavior of every
+    // screen here is covered by the app shell tests. It reads fonts from
+    // the local SDK cache and needs an explicit request, so that CI and a
+    // plain `flutter test` skip it. Render with:
+    //   VOXI_SHOTS=1 flutter test --tags screenshots
+    if (Platform.environment['VOXI_SHOTS'] != '1') return;
     await loadRealFonts();
     final StandInOpener opener = StandInOpener();
     final AppServices services = await startApp(tester, opener);
