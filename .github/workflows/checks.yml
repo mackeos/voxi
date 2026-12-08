@@ -55,6 +55,12 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
+      # The analyzer walks the whole repo, including the protocol package:
+      # its own dependencies must be resolved before it can be analyzed.
+      - name: Resolve the protocol package
+        working-directory: packages/ts3_protocol
+        run: dart pub get
+
       - name: Generate drift code
         run: dart run build_runner build --delete-conflicting-outputs
 
@@ -82,11 +88,14 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
-      # Android scaffolding (applicationId com.mackeos.voxi) is generated in
-      # CI so it always matches the CI Flutter version; it is not committed.
-      - name: Generate Android scaffolding
-        run: flutter create --platforms android --org com.mackeos --project-name voxi .
+      # The generated drift part file is not committed: every compile needs
+      # one codegen pass first.
+      - name: Generate drift code
+        run: dart run build_runner build --delete-conflicting-outputs
 
+      # The Android scaffold (applicationId com.example.voxi, INTERNET
+      # permission) is committed in the repo; gradle files match the pinned
+      # Flutter stable, so no flutter create pass runs over it here.
       - name: Build debug APK
         run: flutter build apk --debug
 
